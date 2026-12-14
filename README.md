@@ -65,7 +65,7 @@ conda activate crackconcord
 # Then install PyTorch 2.1.2 and its matching CUDA build.
 ```
 
-The remaining dependencies and RWKV operator setup instructions will be provided with the code release.
+
 
 <!-- Maintainers: add the verified Python/CUDA versions, pip commands, requirements.txt and RWKV build instructions before release. -->
 
@@ -96,24 +96,15 @@ The exact image, mask, and labeled/unlabeled split structure will be specified w
 
 ## 🚀 Training
 
-CrackConcord adopts an EMA teacher–student framework. The teacher processes weakly augmented unlabeled samples, while the student receives strongly augmented samples. ENPC negotiates multimodal evidence to generate reliable unlabeled supervision.
+CrackConcord adopts an EMA teacher–student framework for semi-supervised
+multimodal crack segmentation. The model is trained for 65 epochs using
+the AdamW optimizer and PolyLR scheduler, with an input resolution of
+512 × 512 and a default labeled data ratio of 25%.
 
-The default experimental settings in the paper are:
+The training scripts and configuration files will be provided with
+the code release.
 
-| Configuration | Setting |
-| :--- | :--- |
-| Input resolution | 512 × 512 |
-| Batch size | 1 |
-| Training epochs | 65 |
-| Optimizer | AdamW |
-| Initial learning rate | 1e-3 |
-| Final learning rate | 1e-6 |
-| Weight decay | 0.01 |
-| Learning rate scheduler | PolyLR |
-| Default labeled data ratio | 25% |
-| GPU | NVIDIA RTX 4090 |
 
-The training commands and configuration files will be provided with the code release.
 
 <!-- Maintainers: insert the actual training entry point and supported command-line arguments here. -->
 
@@ -123,7 +114,7 @@ The training commands and configuration files will be provided with the code rel
 
 We use four metrics to evaluate segmentation performance: Optimal Dataset Scale (ODS), Optimal Image Scale (OIS), F1 Score, and mean Intersection over Union (mIoU).
 
-Inference commands, pretrained checkpoints, and evaluation scripts will be documented with the code release.
+
 
 <!-- Maintainers: insert verified inference/evaluation commands and checkpoint links here. -->
 
@@ -214,22 +205,6 @@ Comparison across four polarization modality configurations. FS and SSL denote f
 | LIDAR (FS) | 0.7588 | 0.7668 | 0.7479 | 0.8031 | 116.68G | 18.68M |
 | **CrackConcord (Ours)** | **0.7739** | **0.7839** | **0.7609** | **0.8132** | 65.84G | **2.71M** |
 
----
-
-### 🟣 Part 3: Performance under Different Labeled Data Ratios
-
-CrackConcord maintains competitive performance on CrackDepth across six labeled data ratios, ranging from 5% to 90%. It achieves the highest mIoU at all six ratios among the methods compared in the paper and the highest or tied-highest F1.
-
-| Labeled ratio | ODS | OIS | F1 | mIoU |
-| :---: | ---: | ---: | ---: | ---: |
-| 5% | 0.7961 | 0.8106 | 0.7940 | 0.8282 |
-| 10% | 0.8043 | 0.8167 | 0.8042 | 0.8341 |
-| **25%** | **0.8240** | **0.8318** | **0.8225** | **0.8481** |
-| 50% | 0.8219 | 0.8295 | 0.8195 | 0.8468 |
-| 70% | 0.8242 | 0.8311 | 0.8228 | 0.8481 |
-| 90% | 0.8252 | 0.8323 | 0.8239 | 0.8491 |
-
-The bold row indicates the default 25% labeled setting.
 
 ---
 
@@ -259,9 +234,8 @@ The code license will be specified in the `LICENSE` file upon release.
 We sincerely thank the researchers whose work on Vision-RWKV, multimodal segmentation, and semi-supervised learning has inspired this research. We also thank the authors of the IRTCrack, CrackDepth, and CrackPolar datasets.
 
 - [Vision-RWKV](https://github.com/OpenGVLab/Vision-RWKV)
-- [SCRWKV](https://github.com/zhxhzy/SCRWKV)
 
-This work was supported by the Beijing-Tianjin-Hebei Natural Science Foundation Cooperation Project under Grant 25JJJJC0009 and by the National Natural Science Foundation of China under Grants 62603498, 62603497, 62272342, and U23A20481.
+
 
 ---
 
@@ -269,4 +243,3 @@ This work was supported by the Beijing-Tianjin-Hebei Natural Science Foundation 
 
 If you have any other questions, feel free to contact us at [zhanghanxu@stud.tjut.edu.cn](mailto:zhanghanxu@stud.tjut.edu.cn).
 
-*Corresponding author: Xu Cheng ([xu.cheng@ieee.org](mailto:xu.cheng@ieee.org)).*

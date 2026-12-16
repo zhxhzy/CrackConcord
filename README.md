@@ -231,10 +231,12 @@ The code license will be specified in the `LICENSE` file upon release.
 
 ## 🙏 Acknowledgements
 
-We sincerely thank the researchers whose work on Vision-RWKV, multimodal segmentation, and semi-supervised learning has inspired this research. We also thank the authors of the IRTCrack, CrackDepth, and CrackPolar datasets.
+We sincerely thank the authors of the following excellent works for their valuable contributions to the research community. We also appreciate the authors of the IRTCrack, CrackDepth, and CrackPolar datasets.
 
-- [Vision-RWKV](https://github.com/OpenGVLab/Vision-RWKV)
-
+- [Vision-RWKV](https://github.com/OpenGVLab/Vision-RWKV) (ICLR 2025)
+- [LIDAR](https://github.com/Karl1109/LIDAR-Mamba) (ACM MM 2025)
+- [UniMatch V2](https://github.com/LiheYoung/UniMatch-V2) (TPAMI 2025)
+- [RankMatch](https://github.com/mai556/RankMatch) (CVPR 2024)
 
 
 ---

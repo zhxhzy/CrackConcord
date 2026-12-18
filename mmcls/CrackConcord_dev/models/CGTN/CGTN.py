@@ -3,10 +3,6 @@ Author: Zhang Hanxu
 [zhxhzy/CrackConcord](https://github.com/zhxhzy/CrackConcord)
 '''
 
-# Original author: Hui Liu
-# Github: https://github.com/Karl1109
-# Email: liuhui1109@stud.tjut.edu.cn, liuhui@ieee.org
-
 import math
 from typing import Sequence
 import numpy as np

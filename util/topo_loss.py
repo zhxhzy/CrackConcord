@@ -3,8 +3,6 @@ Author: Zhang Hanxu
 [zhxhzy/CrackConcord](https://github.com/zhxhzy/CrackConcord)
 '''
 
-# Original author: Hui Liu
-
 import torch
 import torch.nn.functional as F
 

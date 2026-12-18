@@ -3,8 +3,6 @@ Author: Zhang Hanxu
 [zhxhzy/CrackConcord](https://github.com/zhxhzy/CrackConcord)
 '''
 
-# Original author: Hui Liu
-
 from typing import Iterable
 import torch
 from tqdm import tqdm
